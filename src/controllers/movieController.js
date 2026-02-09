@@ -28,6 +28,12 @@ export const create = async (req, res) => {
             });
         }
 
+        if (rating !== undefined && exists.genre === 'Terror' && parseFloat(rating) > 8) {
+            return res.status(400).json({
+                error: 'Filmes do gênero Terror não podem ter nota maior que 8.',
+            });
+        }
+
         if (!title || typeof title !== 'string' || title.trim().length < 3) {
             return res.status(400).json({
                 error: 'O título é obrigatório e deve ter pelo menos 3 caracteres.'
